@@ -1,0 +1,161 @@
+# 🤖 Agente LangChain en TypeScript (POC)
+
+Este proyecto es un **Proof of Concept (POC)** de un **agente de LangChain** implementado en **TypeScript**, ejecutándose en **Node.js con ESM**, diseñado para:
+
+* Ejecutarse desde consola (CLI)
+* Aceptar preguntas como parámetros
+* Usar **tools estructuradas**
+* Evitar los problemas clásicos de tipado (`TS2589`)
+* Servir como base estable para agentes más complejos
+
+---
+
+## 🧠 Características
+
+* ✅ LangChain
+* ✅ TypeScript estable (sin errores de inferencia profunda)
+* ✅ Tools con `StructuredTool`
+* ✅ Ejecución con `tsx` (ESM real)
+* ✅ Entrada por consola
+* ✅ Respuesta limpia del agente (sin trazas internas)
+
+---
+
+## 📦 Requisitos
+
+* Node.js **>= 18.18**
+* npm o pnpm
+
+---
+
+## 📁 Estructura del proyecto
+
+```
+.
+├─ main.ts          # Entry point (CLI)
+├─ agent.ts        # Configuración del agente
+├─ tsconfig.json
+├─ package.json
+└─ README.md
+```
+
+---
+
+## ⚙️ Instalación
+
+```bash
+npm install
+```
+
+---
+
+## ▶️ Ejecución
+
+### Ejecutar el agente desde consola
+
+```bash
+npm run dev -- "¿Cuál es el propósito del proyecto?"
+```
+
+> ⚠️ El `--` es obligatorio para que npm pase los argumentos al script.
+
+---
+
+## 🧩 Uso desde código (`main.ts`)
+
+```ts
+const input = process.argv.slice(2).join(" ");
+
+const result = await executor.invoke({
+  input
+});
+
+console.log(result.output);
+```
+
+El agente devuelve **solo la respuesta final**, sin mensajes intermedios.
+
+---
+
+## 🧰 Tool de ejemplo
+
+El proyecto incluye una tool estructurada para buscar información en archivos locales:
+
+```ts
+export class BuscadorDatosLocales extends StructuredTool {
+  name = "buscador_datos_locales";
+  description = "Busca información relacionada con el proyecto en archivos locales";
+
+  schema = z.object({
+    query: z.string()
+  });
+
+  async _call({ query }: { query: string }) {
+    return buscarEnArchivo(query);
+  }
+}
+```
+
+---
+
+## 🧠 Decisiones de diseño importantes
+
+### ❌ No se usa
+
+* `DynamicStructuredTool`
+* Inferencia automática de tipos desde Zod
+* `ts-node`
+
+### ✅ Sí se usa
+
+* `StructuredTool`
+* Tipos explícitos
+* `tsx` para runtime
+* ESM puro
+
+Esto evita errores como:
+
+```
+TS2589: Type instantiation is excessively deep and possibly infinite
+```
+
+---
+
+## ⚙️ Configuración clave (`tsconfig.json`)
+
+```json
+{
+  "compilerOptions": {
+    "target": "ES2022",
+    "module": "ESNext",
+    "moduleResolution": "Bundler",
+    "strict": true,
+    "skipLibCheck": true,
+    "isolatedModules": true
+  }
+}
+```
+
+---
+
+## 🚀 Próximos pasos posibles
+
+* 🔌 Integrar modelos locales (Ollama, LLaVA, Qwen)
+* 🧠 Agentes con memoria
+* 📚 RAG con archivos locales
+* 🖥️ Convertirlo en CLI formal
+* 🌐 Exponerlo como API
+
+---
+
+## ⚠️ Nota
+
+Este proyecto es un **POC educativo / experimental**. La configuración prioriza **estabilidad y claridad** sobre abstracción extrema.
+
+---
+
+## 🧑‍💻 Autor
+
+Proyecto creado como base para experimentar con **agentes, tools y LLMs en TypeScript**, evitando los problemas comunes del ecosistema.
+
+---

@@ -1,0 +1,4 @@
+Nombre Clave del Proyecto: Agente Local de prueba
+Propósito Principal: El propósito principal es validar la capacidad de utilizar Modelos de Lenguaje de Código Abierto (OSS LLMs) en un entorno de ejecución privado. 
+Tecnología LLM: qwen2.5-3b-instruct.
+Framework de Agente: LangChain.js.
